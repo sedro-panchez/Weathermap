@@ -1,4 +1,25 @@
-# Weathermap
+# Weathermap (unofficial fork)
+
+This is an unofficial fork of [librenms-plugins/Weathermap](https://github.com/librenms-plugins/Weathermap), the Network Weathermap plugin for LibreNMS. It is not part of the LibreNMS project, and LibreNMS does not support it. Its aim is to keep the plugin working with current LibreNMS.
+
+To install it, follow [INSTALL.md](INSTALL.md). To switch an install of the official plugin to this fork:
+
+    cd /opt/librenms/html/plugins/Weathermap
+    git checkout map-poller.php    # only if you edited it to get the maps updating again
+    git remote set-url origin https://github.com/sedro-panchez/Weathermap.git
+    git pull
+
+Report problems in this repository's issues, not to LibreNMS.
+
+## Changes from the official plugin
+
+### 0.98b-1
+
+- map-poller.php loads the LibreNMS config with `lnms config:get --dump`. LibreNMS removed `config_to_json.php` in [librenms/librenms#21376](https://github.com/librenms/librenms/pull/21376), and without it the maps stopped updating. Also proposed to the official plugin in [librenms-plugins/Weathermap#107](https://github.com/librenms-plugins/Weathermap/pull/107).
+
+----
+
+## About the plugin
 
 This is a modification of the PHP Network Weathermap plugin for libreNMS, the migrations corresponds to version 0.98a of the original Network Weathermap, see: https://github.com/howardjones/network-weathermap/tree/0.98-php7
 

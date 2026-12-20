@@ -12,8 +12,10 @@ Network-WeatherMap requires php pear to work.
 Extract to your LibreNMS plugins directory `/opt/librenms/html/plugins` so you should see something like `/opt/librenms/html/plugins/Weathermap/`
 The best way to do this is via git. Go to your install directory and then `/opt/librenms/html/plugins`
 Enter:
-#### Original repository
-    `git clone https://github.com/librenms-plugins/Weathermap.git`
+#### This fork
+    `git clone https://github.com/sedro-panchez/Weathermap.git`
+
+(The official plugin is https://github.com/librenms-plugins/Weathermap)
     
 ### Step 2.
 Inside the html/plugins directory, change the ownership of the Weathermap directory by typing `chown -R librenms:librenms Weathermap/`
