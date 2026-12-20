@@ -13,6 +13,18 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-4
+
+Bugs found reviewing the code:
+
+- Editor: the Align Vertical and Horizontal buttons did not work (an undefined constant, a fatal error on PHP 8).
+- The 11 `assert()` checks were strings, which PHP 8 no longer evaluates, so none of them checked anything.
+- Number formatting with `%k` lost the text next to the token: `%.2kbps` printed `1.5M` instead of `1.5Mbps`.
+- The `wmdata` data source never returned data.
+- `rrd_use_poller_output 1` called a method that does not exist (a fatal error). That Cacti option is now ignored and the data is read with rrdtool.
+- SNMPv3 ignored `snmp_timeout`, `snmp_retries` and `snmp_abort_count`.
+- PHP 8.2 deprecations: `${var}` string interpolation, and two undeclared properties.
+
 ### 0.98b-3
 
 - Editor: pressing Escape cancels a click-to-place in progress (adding or moving a node, adding a via, or placing the timestamp or a legend), instead of leaving the map waiting for a click with no way out.
