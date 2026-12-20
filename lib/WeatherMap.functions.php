@@ -147,7 +147,7 @@ function mysprintf($format, $value, $kilo = 1000)
 		}
 		wm_debug("KMGT formatting $value with $spec.\n");
 		$result = nice_scalar($value, $kilo, $places);
-		$output = preg_replace("/%" . $spec . "k/", $format, $result);
+		$output = preg_replace("/%" . $spec . "k/", $result, $format);
 	} elseif (preg_match('/%(-*)(\d*)([Tt])/', $format, $matches)) {
 		$spec = $matches [3];
 		$precision = ($matches [2] == '' ? 10 : intval($matches [2]));
