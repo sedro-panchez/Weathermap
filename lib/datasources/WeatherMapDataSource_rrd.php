@@ -13,7 +13,7 @@ class WeatherMapDataSource_rrd extends WeatherMapDataSource
     {
         global $config;
 
-        if (file_exists($map->rrdtool))
+        if (!empty($map->rrdtool) && file_exists($map->rrdtool))
         {
             if((function_exists('is_executable')) && (!is_executable($map->rrdtool)))
             {
