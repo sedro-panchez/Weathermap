@@ -5,8 +5,6 @@
 // Copyright Howard Jones, 2005-2020 howie@thingy.com
 // http://www.network-weathermap.com/
 // Released under the MIT License
-require_once 'Console/Getopt.php';
-
 require_once "lib/Weathermap.class.php";
 
 include_once 'config.inc.php';
@@ -33,9 +31,7 @@ $rrdtool="/usr/bin/rrdtool";
 // (on Windows, use / instead of \ in pathnames - c:/rrdtool/bin/rrdtool.exe for example)
 // **************************************************************************************
 
-// initialize object
-$cg=new Console_Getopt();
-$short_opts='';
+// Parse the command line with PHP's own getopt() (no PEAR dependency).
 $long_opts=array
 	(
 		"version",
@@ -59,14 +55,27 @@ $long_opts=array
 		"chdir="
 	);
 
-$args=$cg->readPHPArgv();
+$getopt_long = array();
+foreach ($long_opts as $opt)
+{
+	$getopt_long[] = (substr($opt, -1) === '=') ? (substr($opt, 0, -1) . ':') : $opt;
+}
 
-$ret=$cg->getopt($args, $short_opts, $long_opts);
+$parsed = getopt("", $getopt_long);
+if ($parsed === false) { die ("Error in command line\n (try --help)\n"); }
 
-$pear = new PEAR;
-if ($pear->isError($ret)) { die ("Error in command line: " . $ret->getMessage() . "\n (try --help)\n"); }
-
-$gopts=$ret[0];
+// rebuild the (name, value) pairs that the switch below walks, keeping order and repeats
+$gopts = array();
+foreach ($getopt_long as $spec)
+{
+	$name = rtrim($spec, ':');
+	if (!array_key_exists($name, $parsed)) { continue; }
+	$value = $parsed[$name];
+	foreach ((is_array($value) ? $value : array($value)) as $one)
+	{
+		$gopts[] = array('--' . $name, $one);
+	}
+}
 
 $options_output = array();
 
