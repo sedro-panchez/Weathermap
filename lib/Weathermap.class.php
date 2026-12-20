@@ -1096,6 +1096,18 @@ class WeatherMap extends WeatherMapBase
                                         $this, $myobj);
                                 }
 
+                                // A datasource must return a number or null. A non-numeric value
+                                // (e.g. a failed rrd read) used to crash the whole render in PHP 8,
+                                // so treat it as no data instead.
+                                if ($in !== null && !is_numeric($in)) {
+                                    wm_warn("ReadData: $targetstring returned a non-numeric IN value, treating it as no data");
+                                    $in = null;
+                                }
+                                if ($out !== null && !is_numeric($out)) {
+                                    wm_warn("ReadData: $targetstring returned a non-numeric OUT value, treating it as no data");
+                                    $out = null;
+                                }
+
                                 if (($in === null) && ($out === null)) {
                                     $in = 0;
                                     $out = 0;
@@ -2426,7 +2438,7 @@ class WeatherMap extends WeatherMapBase
                             // 3 => linenumber in that file
                             // 4 => the original target string
                             // 5 => the plugin to use to pull data
-                            $newtarget = array('', '', $filename, $linecount, $arg, "", "");
+                            $newtarget = array('', 1, $filename, $linecount, $arg, "", "");
                             if ($curobj) {
                                 wm_debug("  TARGET: $arg\n");
                                 $curobj->targets[] = $newtarget;
