@@ -761,7 +761,7 @@ else
 
 		$target = wm_editor_sanitize_name($_REQUEST['param']);
 		
-		if(isset($map->links[target])) {
+		if(isset($map->links[$target])) {
 		    $log = "align link ".$target;	
 		    
 		    $a_y = $map->links[$target]->a->y;
@@ -794,7 +794,7 @@ else
 
 		$target = wm_editor_sanitize_name($_REQUEST['param']);
 		
-		if(isset($map->links[target])) {		    
+		if(isset($map->links[$target])) {		    
 		    $log = "align link ".$target;
     
 		    $a_x = $map->links[$target]->a->x;
