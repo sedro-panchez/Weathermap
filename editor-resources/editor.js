@@ -133,6 +133,11 @@ function attach_click_events()
     jQuery('#xycapture').mouseover(function(event) {coord_capture(event);});
     jQuery('#xycapture').mousemove(function(event) {coord_update(event);});
     jQuery('#xycapture').mouseout(function(event) {coord_release(event);});
+
+    // ESC cancels a click-to-place in progress (adding/moving a node, a via, the timestamp or a legend)
+    jQuery(document).keydown(function(event) {
+        if (event.key === 'Escape' || event.keyCode === 27) { cancel_placement(); }
+    });
         
     }
 
@@ -738,4 +743,19 @@ function attach_help_events()
     // add an onblur/onfocus handler to all the visible <input> items
 
     jQuery("input").focus(help_handler).blur(help_handler);
+}
+
+
+// ESC handler: if we are waiting for a click on the map to place something, cancel it
+// and go back to the normal "existing" view, without changing anything on the map.
+function cancel_placement()
+{
+    var dbg = document.getElementById('debug');
+    if (!dbg || dbg.value !== 'xy')
+        {
+        return;
+        }
+    document.getElementById('action').value = "";
+    document.getElementById('tb_help').innerText = helptexts['tb_default'];
+    mapmode('existing');
 }

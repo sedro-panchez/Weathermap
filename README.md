@@ -13,6 +13,10 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-3
+
+- Editor: pressing Escape cancels a click-to-place in progress (adding or moving a node, adding a via, or placing the timestamp or a legend), instead of leaving the map waiting for a click with no way out.
+
 ### 0.98b-2
 
 - map-poller.php only processes files with a `.conf` extension in configs/, from [librenms-plugins/Weathermap#93](https://github.com/librenms-plugins/Weathermap/pull/93) by Martín Gómez.
