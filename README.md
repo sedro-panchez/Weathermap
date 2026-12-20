@@ -13,6 +13,11 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-11
+
+- Removed the `imagedestroy()` calls (a no-op since PHP 8.0, deprecated in PHP 8.5) that printed a deprecation notice on every poll.
+- The plugin now reports its version as `0.98b-11`.
+
 ### 0.98b-10
 
 - The `snmp` and `snmp2c` data sources, which were duplicated line for line, now share a single implementation (`WeatherMapDataSource_snmpbase`); each subclass only declares its TARGET prefix and net-snmp function. No behaviour change. (`snmp3` keeps its own implementation for v3 credentials.)
