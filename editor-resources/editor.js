@@ -237,7 +237,7 @@ function do_submit()
 
 function librenmspicker()
     {
-    node1 = document.getElementById('link_nodename1a').textContent;
+    var node1 = document.getElementById('link_nodename1a').textContent;
 
     // make sure it isn't already opened
     if (!newWindow || newWindow.closed)
