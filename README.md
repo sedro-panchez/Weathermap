@@ -13,6 +13,11 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-2
+
+- map-poller.php only processes files with a `.conf` extension in configs/, from [librenms-plugins/Weathermap#93](https://github.com/librenms-plugins/Weathermap/pull/93) by Martín Gómez.
+- WeatherMapDataSource_rrd strips only a leading `./` from the RRD path when rrdcached is used. The official plugin fixed one of the two places this happens; this fixes the other. Same bug as [#88](https://github.com/librenms-plugins/Weathermap/issues/88) and [#91](https://github.com/librenms-plugins/Weathermap/pull/91) by Eric Lindsjö.
+
 ### 0.98b-1
 
 - map-poller.php loads the LibreNMS config with `lnms config:get --dump`. LibreNMS removed `config_to_json.php` in [librenms/librenms#21376](https://github.com/librenms/librenms/pull/21376), and without it the maps stopped updating. Also proposed to the official plugin in [librenms-plugins/Weathermap#107](https://github.com/librenms-plugins/Weathermap/pull/107).
