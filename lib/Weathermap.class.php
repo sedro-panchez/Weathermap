@@ -499,6 +499,18 @@ class WeatherMap extends WeatherMapBase
         return $allItems;
     }
 
+    // GD's built-in fonts are Latin-1, but labels arrive as UTF-8. Convert them so
+    // accented letters (a e i o u with an accent, u with diaeresis, n with tilde, c cedilla ...)
+    // draw correctly. Characters outside Latin-1 cannot be drawn by these fonts.
+    // TrueType fonts are left as UTF-8, which is what imagettftext() expects.
+    function gd_latin1($string)
+    {
+        if (function_exists('mb_check_encoding') && mb_check_encoding($string, 'UTF-8')) {
+            return mb_convert_encoding($string, 'ISO-8859-1', 'UTF-8');
+        }
+        return $string;
+    }
+
     function myimagestring($image, $fontnumber, $x, $y, $string, $colour, $angle = 0)
     {
         // if it's supposed to be a special font, and it hasn't been defined, then fall through
@@ -511,7 +523,7 @@ class WeatherMap extends WeatherMapBase
         }
 
         if (($fontnumber > 0) && ($fontnumber < 6)) {
-            imagestring($image, $fontnumber, (int)$x, (int)$y - imagefontheight($fontnumber), $string, $colour);
+            imagestring($image, $fontnumber, (int)$x, (int)$y - imagefontheight($fontnumber), $this->gd_latin1($string), $colour);
             if ($angle != 0) {
                 wm_warn("Angled text doesn't work with non-FreeType fonts [WMWARN02]\n");
             }
@@ -525,7 +537,7 @@ class WeatherMap extends WeatherMapBase
             if ($this->fonts[$fontnumber]->type == 'gd') {
                 imagestring($image, $this->fonts[$fontnumber]->gdnumber,
                     $x, $y - imagefontheight($this->fonts[$fontnumber]->gdnumber),
-                    $string, $colour);
+                    $this->gd_latin1($string), $colour);
                 if ($angle != 0) {
                     wm_warn("Angled text doesn't work with non-FreeType fonts [WMWARN04]\n");
                 }
@@ -541,7 +553,7 @@ class WeatherMap extends WeatherMapBase
         $linecount = sizeof($lines);
         $maxlinelength = 0;
         foreach ($lines as $line) {
-            $l = strlen($line);
+            $l = strlen($this->gd_latin1($line));
             if ($l > $maxlinelength) {
                 $maxlinelength = $l;
             }
