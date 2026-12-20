@@ -11,7 +11,7 @@ require_once "geometry.php";
 require_once "WeatherMapNode.class.php";
 require_once "WeatherMapLink.class.php";
 
-$WEATHERMAP_VERSION = "0.98b-12";
+$WEATHERMAP_VERSION = "0.98b-13";
 $weathermap_debugging = false;
 $weathermap_map = "";
 $weathermap_warncount = 0;

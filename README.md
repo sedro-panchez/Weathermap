@@ -13,6 +13,13 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-13
+
+- Documentation: `INSTALL.md` no longer mentions PEAR or the 0.98a migration. It explains cloning as the `librenms` user, the `chown` and `git safe.directory` problem, the poller test, and the LibreNMS `/install` redirect.
+- The CLI check (`check.php`) no longer warns about the PEAR `Console_Getopt` module, which the CLI does not need.
+- PHP 8.5 deprecations removed: optional parameters before a required one in `HTML_ImageMap`, and a `file_exists(null)` call in the RRD data source. Rendered maps are unchanged.
+- The data picker accepts IPv6 host names: colons in the name are replaced by underscores in the RRD path, as LibreNMS stores them (PR #80 by Clément Primot).
+
 ### 0.98b-12
 
 - The `snmp`, `snmp2c` and `snmp3` data sources accept IPv6 addresses. Write the address in square brackets, for example `TARGET snmp2c:public:[2001:db8::1]:1.3.6.1.2.1.2.2.1.10.1:1.3.6.1.2.1.2.2.1.16.1`. An IPv4 address or a host name works as before. An IPv6 address without brackets is not recognised, because its colons cannot be told apart from the separators.
