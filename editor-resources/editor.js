@@ -145,7 +145,7 @@ function help_handler(e)
        var objectid = jQuery(this).attr('id');
        var section = objectid.slice(0, objectid.indexOf('_'));
        var target = section + '_help';
-       var helptext = "undefined";
+       var helptext;
 
        if (helptexts[objectid]) {       
             helptext = helptexts[objectid];
@@ -155,13 +155,9 @@ function help_handler(e)
                         
         helptext = helptexts[section + '_default'];
 
-        if (helptext == 'undefined') {
-            alert('OID is: ' + objectid + ' and target is:' + target + ' and section is: ' + section);
-            }
-            
         }
 
-        if(helptext != "undefined") {
+        if (typeof helptext !== 'undefined') {
             jQuery("#" + target).text(helptext);
         }
 
