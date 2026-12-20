@@ -13,6 +13,10 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-12
+
+- The `snmp`, `snmp2c` and `snmp3` data sources accept IPv6 addresses. Write the address in square brackets, for example `TARGET snmp2c:public:[2001:db8::1]:1.3.6.1.2.1.2.2.1.10.1:1.3.6.1.2.1.2.2.1.16.1`. An IPv4 address or a host name works as before. An IPv6 address without brackets is not recognised, because its colons cannot be told apart from the separators.
+
 ### 0.98b-11
 
 - Removed the `imagedestroy()` calls (a no-op since PHP 8.0, deprecated in PHP 8.5) that printed a deprecation notice on every poll.

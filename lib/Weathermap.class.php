@@ -11,7 +11,7 @@ require_once "geometry.php";
 require_once "WeatherMapNode.class.php";
 require_once "WeatherMapLink.class.php";
 
-$WEATHERMAP_VERSION = "0.98b-11";
+$WEATHERMAP_VERSION = "0.98b-12";
 $weathermap_debugging = false;
 $weathermap_map = "";
 $weathermap_warncount = 0;
@@ -136,7 +136,7 @@ class WeatherMapDataSource_snmpbase extends WeatherMapDataSource
 
     function Recognise($targetstring)
     {
-        if (preg_match('/^' . $this->snmp_prefix . ':([^:]+):([^:]+):([^:]+):([^:]+)$/', $targetstring)) {
+        if (preg_match('/^' . $this->snmp_prefix . ':([^:]+):(\[[^\]]+\]|[^:]+):([^:]+):([^:]+)$/', $targetstring)) {
             return true;
         } else {
             return false;
@@ -171,7 +171,7 @@ class WeatherMapDataSource_snmpbase extends WeatherMapDataSource
             wm_debug("Number of retries changed to " . $retries . ".\n");
         }
 
-        if (preg_match('/^' . $this->snmp_prefix . ':([^:]+):([^:]+):([^:]+):([^:]+)$/', $targetstring, $matches)) {
+        if (preg_match('/^' . $this->snmp_prefix . ':([^:]+):(\[[^\]]+\]|[^:]+):([^:]+):([^:]+)$/', $targetstring, $matches)) {
             $community = $matches[1];
             $host = $matches[2];
             $in_oid = $matches[3];

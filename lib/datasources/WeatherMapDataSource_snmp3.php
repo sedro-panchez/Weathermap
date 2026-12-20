@@ -49,7 +49,7 @@ class WeatherMapDataSource_snmp3 extends WeatherMapDataSource
         $this->data[OUT] = null;
 
         $this->regexpsHandled = array(
-            '/^snmp3:([^:]+):([^:]+):([^:]+):([^:]+)$/'
+            '/^snmp3:([^:]+):(\[[^\]]+\]|[^:]+):([^:]+):([^:]+)$/'
         );
         $this->name = "SNMP3";
     }
