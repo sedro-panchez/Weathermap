@@ -59,14 +59,14 @@ class WeatherMapDataSource_snmp3 extends WeatherMapDataSource
         // We can keep a list of unresponsive nodes, so we can give up earlier
         $this->downCache = array();
 
+        $this->owner = $map;
+        $this->getMapGlobals();
+        $this->data = array();
+
         if (function_exists('snmp3_get')) {
             return true;
         }
         wm_debug("SNMP3 DS: snmp3_ get() not found. Do you have the PHP SNMP module?\n");
-
-        $this->owner = $map;
-        $this->getMapGlobals();
-        $this->data = array();
 
         return false;
     }
