@@ -386,7 +386,7 @@ function move_node()
 function via_link()
  {
     hide_dialog('dlgLinkProperties');
-    document.getElementById('tb_help').innerText = 'Click on the map via which point you whant to redirect link.';
+    document.getElementById('tb_help').innerText = 'Click on the map via which point you want to redirect the link.';
     document.getElementById('action').value = "via_link";
     mapmode('xy');
 } 
