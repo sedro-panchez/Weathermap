@@ -18,11 +18,7 @@
             different directory, for example. The editor and the CLI tool should both
             warn you if the part they need is not present.</p>>
 
-            <p>The command-line tool uses the Console_Getopt
-            <a href = "http://pear.php.net/">PEAR</a> module. This comes as standard
-            with PEAR, so you should be able to just install PEAR to get it. This may be
-            a seperate package/port/RPM on your system, or you may need to install it
-            from pear.php.net</p>
+            <p>The command-line tool needs no extra PHP packages. It reads its arguments with PHP's own getopt(), so PEAR is not required.</p>
 
             <p>Before you start using it, you might want to change one PHP setting.
             Weathermap uses a fair bit of memory by PHP standards, as it builds the

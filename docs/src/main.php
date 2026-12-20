@@ -59,8 +59,6 @@
                 version and the 'gd' extension with PNG, TrueColour and FreeType
                 support</li><li>You will need command-line (<i>aka shell/ssh/telnet</i>) access
                 to the server which will host the maps.</li>
-				<li>You will need the PEAR PHP extension system - this comes with PHP when it's built from source, but it is sometimes a separate package
-				if you install PHP from modules (e.g. php-pear on Debian/Ubuntu Linux).</li>
                 <li>To read RRD files, you'll need the rrdtool command-line program. </li>
 				</ul>
 
