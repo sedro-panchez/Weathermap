@@ -282,10 +282,6 @@ class WeatherMap extends WeatherMapBase
     var $basehref;
     var $image;
 
-	function WeatherMap(){
-		return __construct();
-	}
-
 	function __construct()
 	{
 		$this->inherit_fieldlist=array
