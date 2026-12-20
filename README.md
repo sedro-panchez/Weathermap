@@ -17,6 +17,7 @@ Report problems in this repository's issues, not to LibreNMS.
 
 - Removed the `imagedestroy()` calls (a no-op since PHP 8.0, deprecated in PHP 8.5) that printed a deprecation notice on every poll.
 - The plugin now reports its version as `0.98b-11`.
+- A target that no data source can read (for example rrd when its extension is missing) no longer crashes the whole render: it counts as 0. Non-numeric values from a data source are treated as no data.
 - Explicit `(int)` casts on the coordinates and sizes passed to GD, which removes the PHP 8.1+ "implicit conversion from float" deprecations. The values are truncated exactly as before, so the images do not change.
 
 ### 0.98b-10
