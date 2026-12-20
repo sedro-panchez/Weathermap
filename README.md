@@ -13,6 +13,15 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-6
+
+Cleanup, no change in behaviour:
+
+- Removed the unused `newedit.js`, `newedit08.js` and `editor.css` (an old editor nothing loads).
+- Removed dead functions from `editor.js` (`default_toolbar`, `working_toolbar`, `coord_capture`, `cleanupJS`).
+- Removed the Cacti-only data sources (`cactihost`, `cactithold`, `dsstats`), `ds-common.php`, and the Cacti helper scripts in `random-bits`. These never ran under LibreNMS.
+- Removed a dead PHP4-style constructor in the map class.
+
 ### 0.98b-5
 
 - Labels with accents now draw correctly with the built-in GD fonts (for example "Ocupación"). They are converted from UTF-8 to Latin-1 before drawing; TrueType fonts already worked and are unchanged.
