@@ -18,6 +18,8 @@ Report problems in this repository's issues, not to LibreNMS.
 - The `snmp`, `snmp2c` and `snmp3` data sources accept IPv6 addresses. Write the address in square brackets, for example `TARGET snmp2c:public:[2001:db8::1]:1.3.6.1.2.1.2.2.1.10.1:1.3.6.1.2.1.2.2.1.16.1`. An IPv4 address or a host name works as before. An IPv6 address without brackets is not recognised, because its colons cannot be told apart from the separators.
 - No more PHP warning on the first failed poll of an SNMP host (the failure counter starts at 0).
 - The data picker builds correct graph and device links: the base URL comes from `APP_URL` (based on PR #104).
+- New section in this README: how to colour nodes by ping status from `icmp-perf.rrd`, which needs no new code.
+
 
 ### 0.98b-11
 
@@ -81,6 +83,28 @@ Bugs found reviewing the code:
 - map-poller.php loads the LibreNMS config with `lnms config:get --dump`. LibreNMS removed `config_to_json.php` in [librenms/librenms#21376](https://github.com/librenms/librenms/pull/21376), and without it the maps stopped updating. Also proposed to the official plugin in [librenms-plugins/Weathermap#107](https://github.com/librenms-plugins/Weathermap/pull/107).
 
 ----
+
+## Coloring nodes by ping status
+
+A node can show whether its device answers pings, using the `icmp-perf.rrd` file that LibreNMS writes for every device on each poll. The `rcv` value is the number of replies out of the three sent per poll (0 to 3), so one scale can turn it into a colour:
+
+```
+SCALE estado 0    0.99  220  38  38    # red: no reply
+SCALE estado 0.99 2.99  255 165   0    # orange: some replies lost
+SCALE estado 2.99 3      40 175  75    # green: all replies received
+
+NODE Central
+	TARGET gauge:./172.16.0.200/icmp-perf.rrd:rcv:-
+	USEICONSCALE estado in absolute
+	ICON 26 26 round
+	POSITION 500 299
+```
+
+- `gauge:` makes the value be read as it is, not as a rate.
+- `USEICONSCALE estado in absolute` takes the colour from the `estado` scale, using the value of `in`. The `:-` at the end means there is no out value.
+- The path is the one LibreNMS uses for the device, relative to its RRD folder. Check it against the device's graphs before relying on it.
+
+This shows ping reachability, not LibreNMS's alert state: a device can lose some pings without being marked down, and LibreNMS can mark a device down when the ping data looks fine. If you need LibreNMS's own state, it has to be read from its database, which this plugin does not do.
 
 ## About the plugin
 
