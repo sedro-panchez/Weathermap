@@ -507,7 +507,6 @@ class WeatherMapNode extends WeatherMapItem
 							$scaled = imagecreatetruecolor($new_width, $new_height);
 							imagealphablending($scaled,false);
 							imagecopyresampled($scaled, $icon_im, 0, 0, 0, 0, $new_width, $new_height, $icon_w, $icon_h);
-							imagedestroy($icon_im);
 							$icon_im = $scaled;
 
 						}
@@ -617,7 +616,6 @@ class WeatherMapNode extends WeatherMapItem
 		if(isset($icon_im))
 		{
 			imagecopy($node_im, $icon_im, $icon_x1, $icon_y1, 0, 0, imagesx($icon_im), imagesy($icon_im));
-			imagedestroy($icon_im);
 		}
 
 		// Draw the label, if any

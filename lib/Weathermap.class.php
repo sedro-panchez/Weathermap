@@ -11,7 +11,7 @@ require_once "geometry.php";
 require_once "WeatherMapNode.class.php";
 require_once "WeatherMapLink.class.php";
 
-$WEATHERMAP_VERSION = "0.98b";
+$WEATHERMAP_VERSION = "0.98b-11";
 $weathermap_debugging = false;
 $weathermap_map = "";
 $weathermap_warncount = 0;
@@ -3491,7 +3491,6 @@ class WeatherMap extends WeatherMapBase
 
             if ($bgimage) {
                 imagecopy($image, $bgimage, 0, 0, 0, 0, $this->width, $this->height);
-                imagedestroy($bgimage);
             }
 
             // Now it's time to draw a map
@@ -3684,7 +3683,6 @@ class WeatherMap extends WeatherMapBase
                     imagecopyresampled($imagethumb, $image, 0, 0, 0, 0, $this->thumb_width, $this->thumb_height,
                         $this->width, $this->height);
                     $result = imagepng($imagethumb, $thumbnailfile);
-                    imagedestroy($imagethumb);
 
 
                     if (($result == false)) {
@@ -3698,7 +3696,6 @@ class WeatherMap extends WeatherMapBase
             } else {
                 wm_warn("Skipping thumbnail creation, since we don't have the necessary function. [WMWARN17]");
             }
-            imagedestroy($image);
         }
     }
 
@@ -3722,7 +3719,6 @@ class WeatherMap extends WeatherMapBase
             // destroy all the images we created, to prevent memory leaks
 
             if (isset($node->image)) {
-                imagedestroy($node->image);
             }
             $node->owner = null;
             unset($node);
