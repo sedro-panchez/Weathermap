@@ -1484,7 +1484,7 @@ else
                 <textarea wrap="no" id="item_configtext" name="item_configtext" cols=40 rows=15></textarea>
 	  </div>
 
-	  <div class="dlgHelp" id="images_help">
+	  <div class="dlgHelp" id="textedit_help">
 		Helpful text will appear here, depending on the current
 		item selected. It should wrap onto several lines, if it's
 		necessary for it to do that.
@@ -1536,7 +1536,7 @@ else
                 
 	  </div>
 
-	  <div class="dlgHelp" id="images_help">
+	  <div class="dlgHelp" id="editorsettings_help">
 		Helpful text will appear here, depending on the current
 		item selected. It should wrap onto several lines, if it's
 		necessary for it to do that.
