@@ -13,6 +13,10 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-9
+
+- Editor usability: Escape now also cancels while you are adding a link, the via-point prompt typo is fixed, the duplicated `images_help` element ids are made unique (which also makes the editor-settings help text appear), `node1` no longer leaks as a global, and `help_handler` no longer relies on an `"undefined"` string sentinel or a leftover debug `alert()`.
+
 ### 0.98b-8
 
 - The map timestamp no longer uses `strftime()`, which is deprecated since PHP 8.1 and removed in PHP 9. A small helper translates the `%`-codes in the timestamp config strings to `date()`, so existing config keeps working.
