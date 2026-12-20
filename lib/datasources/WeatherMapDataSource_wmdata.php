@@ -20,20 +20,22 @@ class WeatherMapDataSource_wmdata extends WeatherMapDataSource
         $itemname = $item->name;
 
         $matches = 0;
+        $datafile = '';
+        $dataname = '';
 
-        if( preg_match("/^wmdata:([^:]*):(.*)", $targetstring, $matches)) {
+        if( preg_match("/^wmdata:([^:]*):(.*)$/", $targetstring, $matches)) {
             $datafile = $matches[1];
             $dataname = $matches[2];
         }
 
         if( file_exists($datafile)) {
-            $fd = fopen($targetstring, "r");
+            $fd = fopen($datafile, "r");
             if ($fd) {
                 $found = false;
                 while (!feof($fd)) {
                     $buffer = fgets($fd, 4096);
                     # strip out any Windows line-endings that have gotten in here
-                    $buffer = str_replace("\r", "", $buffer);
+                    $buffer = rtrim($buffer, "\r\n");
 
                     $fields = explode("\t",$buffer);
                     if($fields[0] == $dataname) {
@@ -60,8 +62,8 @@ class WeatherMapDataSource_wmdata extends WeatherMapDataSource
 
 
         wm_debug( sprintf("WMData ReadData: Returning (%s, %s, %s)\n",
-		        string_or_null($data[IN]),
-		        string_or_null($data[OUT]),
+		        ($data[IN] === null ? 'NULL' : $data[IN]),
+		        ($data[OUT] === null ? 'NULL' : $data[OUT]),
 		        $data_time
         	));
 
