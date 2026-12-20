@@ -1942,7 +1942,7 @@ function wimagerectangle( $image ,$x1, $y1, $x2, $y2, $color )
 	$r = $r/255; $g=$g/255; $b=$b/255; $a=(127-$a)/127;
 
 	metadump("RECT $x1 $y1 $x2 $y2 $r $g $b $a");
-	return(imagerectangle( $image ,$x1, $y1, $x2, $y2, $color ));
+	return(imagerectangle( $image ,(int)$x1, (int)$y1, (int)$x2, (int)$y2, $color ));
 }
 
 function wimagepolygon($image, $points, $num_points, $color)
@@ -2005,7 +2005,7 @@ function wimagettftext($image, $size, $angle, $x, $y, $color, $file, $string)
 
 	metadump("TEXT $x $y $angle $size $file $r $g $b $a $string");
 
-	return(imagettftext($image, $size, $angle, $x, $y, $color, $file, $string));
+	return(imagettftext($image, $size, $angle, (int)$x, (int)$y, $color, $file, $string));
 }
 
 function wm_draw_marker_diamond($im, $col, $x, $y, $size=10)

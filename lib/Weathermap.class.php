@@ -1527,7 +1527,7 @@ class WeatherMap extends WeatherMapBase
         $scale_bottom = $scale_top + $tileheight * 1.5;
         $box_bottom = $scale_bottom + $tileheight * 2 + 6;
 
-        $scale_im = imagecreatetruecolor($box_right + 1, $box_bottom + 1);
+        $scale_im = imagecreatetruecolor((int)($box_right + 1), (int)($box_bottom + 1));
         $scale_ref = 'gdref_legend_' . $scalename;
 
         // Start with a transparent box, in case the fill or outline colour is 'none'
@@ -1552,8 +1552,8 @@ class WeatherMap extends WeatherMapBase
             $dx = $p * $scalefactor;
 
             if (($p % 25) == 0) {
-                imageline($scale_im, $scale_left + $dx, $scale_top - $tileheight,
-                    $scale_left + $dx, $scale_bottom + $tileheight,
+                imageline($scale_im, (int)($scale_left + $dx), (int)($scale_top - $tileheight),
+                    (int)($scale_left + $dx), (int)($scale_bottom + $tileheight),
                     $this->colours['DEFAULT']['KEYTEXT'][$scale_ref]);
                 $labelstring = sprintf("%d%%", $p);
                 $this->myimagestring($scale_im, $font, $scale_left + $dx + 2, $scale_top - 2, $labelstring,
@@ -1617,7 +1617,7 @@ class WeatherMap extends WeatherMapBase
         $scale_bottom = $scale_top + $height;
         $box_bottom = $scale_bottom + $scalefactor + $tileheight / 2 + 4;
 
-        $scale_im = imagecreatetruecolor($box_right + 1, $box_bottom + 1);
+        $scale_im = imagecreatetruecolor((int)($box_right + 1), (int)($box_bottom + 1));
         $scale_ref = 'gdref_legend_' . $scalename;
 
         // Start with a transparent box, in case the fill or outline colour is 'none'
