@@ -16,6 +16,8 @@ Report problems in this repository's issues, not to LibreNMS.
 ### 0.98b-12
 
 - The `snmp`, `snmp2c` and `snmp3` data sources accept IPv6 addresses. Write the address in square brackets, for example `TARGET snmp2c:public:[2001:db8::1]:1.3.6.1.2.1.2.2.1.10.1:1.3.6.1.2.1.2.2.1.16.1`. An IPv4 address or a host name works as before. An IPv6 address without brackets is not recognised, because its colons cannot be told apart from the separators.
+- No more PHP warning on the first failed poll of an SNMP host (the failure counter starts at 0).
+- The data picker builds correct graph and device links: the base URL comes from `APP_URL` (based on PR #104).
 
 ### 0.98b-11
 
