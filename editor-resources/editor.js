@@ -729,7 +729,10 @@ function attach_help_events()
 function cancel_placement()
 {
     var dbg = document.getElementById('debug');
-    if (!dbg || dbg.value !== 'xy')
+    var act = document.getElementById('action');
+    var placing_xy = dbg && dbg.value === 'xy';
+    var adding_link = act && (act.value === 'add_link' || act.value === 'add_link2');
+    if (!placing_xy && !adding_link)
         {
         return;
         }
