@@ -202,7 +202,7 @@ class WeatherMapDataSource_snmpbase extends WeatherMapDataSource
                         $data[IN] = floatval($in_result);
                         $item->add_hint("snmp_in_raw", $in_result);
                     } else {
-                        $this->down_cache[$host]++;
+                        $this->down_cache[$host] = ($this->down_cache[$host] ?? 0) + 1;
                     }
                 }
                 if ($out_oid != '-') {
@@ -213,7 +213,7 @@ class WeatherMapDataSource_snmpbase extends WeatherMapDataSource
                         $data[OUT] = floatval($out_result);
                         $item->add_hint("snmp_out_raw", $out_result);
                     } else {
-                        $this->down_cache[$host]++;
+                        $this->down_cache[$host] = ($this->down_cache[$host] ?? 0) + 1;
                     }
                 }
 

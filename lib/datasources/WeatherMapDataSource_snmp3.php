@@ -324,7 +324,7 @@ class WeatherMapDataSource_snmp3 extends WeatherMapDataSource
                         $this->data[$id] = floatval($results[$id]);
                         $item->add_hint("snmp_" . $name . "_raw", $results[$id]);
                     } else {
-                        $this->downCache[$host]++;
+                        $this->downCache[$host] = ($this->downCache[$host] ?? 0) + 1;
                     }
                 } else {
                     wm_debug("SNMPv3 ReadData: skipping $name channel: OID is '-'\n");
