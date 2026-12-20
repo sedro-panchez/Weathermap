@@ -13,6 +13,10 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-5
+
+- Labels with accents now draw correctly with the built-in GD fonts (for example "Ocupación"). They are converted from UTF-8 to Latin-1 before drawing; TrueType fonts already worked and are unchanged.
+
 ### 0.98b-4
 
 Bugs found reviewing the code:
