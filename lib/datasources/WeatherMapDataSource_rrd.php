@@ -473,11 +473,8 @@ class WeatherMapDataSource_rrd extends WeatherMapDataSource
             }
         }
 
-        if($use_poller_output == 1)
-        {
-            wm_debug("Going to try poller_output, as requested.\n");
-            WeatherMapDataSource_rrd::wmrrd_read_from_poller_output($rrdfile,"AVERAGE",$start,$end, $dsnames, $data,$map, $data_time,$item);
-        }
+        // rrd_use_poller_output needs Cacti's poller_output table, which LibreNMS does not have,
+        // and its reader never existed here: the data is always read with rrdtool below.
 
         // if poller_output didn't get anything, or if it couldn't/didn't run, do it the old-fashioned way
         // - this will still be the case for the first couple of runs after enabling poller_output support
