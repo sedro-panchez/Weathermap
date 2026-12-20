@@ -41,7 +41,6 @@ var helptexts = {
 };
 
 jQuery(document).ready(initJS);
-jQuery(document).on('unload', cleanupJS);
 
 function initJS()
     {
@@ -72,13 +71,6 @@ function initJS()
         }
     }
 
-function cleanupJS()
-    {
-
-    // This should be cleaning up all the handlers we added in initJS, to avoid killing
-    // IE/Win and Safari (at least) over a period of time with memory leaks.
-
-    }
 
 
 
@@ -130,7 +122,6 @@ function attach_click_events()
     jQuery('#link_librenmspick').click(librenmspicker).attr("href","#");
     jQuery('#node_librenmspick').click(nodelibrenmspicker).attr("href","#");
     
-    jQuery('#xycapture').mouseover(function(event) {coord_capture(event);});
     jQuery('#xycapture').mousemove(function(event) {coord_update(event);});
     jQuery('#xycapture').mouseout(function(event) {coord_release(event);});
 
@@ -319,14 +310,6 @@ function prefs()
         hide_all_dialogs();
         document.getElementById('action').value = "editor_settings";
         show_dialog('dlgEditorSettings');
-    }
-
-function default_toolbar()
-    {
-    }
-
-function working_toolbar()
-    {
     }
 
 function new_file()
@@ -694,11 +677,6 @@ function ElementPosition(param){
   }
   this.x = x;
   this.y = y;
-}
-
-function coord_capture(event)
-{
-    // $('#tb_coords').html('+++');
 }
 
 function coord_update(event)
