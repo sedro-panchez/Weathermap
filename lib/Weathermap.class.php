@@ -238,7 +238,8 @@ class WeatherMap extends WeatherMapBase
 		$stamptext, $datestamp;
 	var $min_data_time, $max_data_time;
 	var $htmloutputfile,
-		$imageoutputfile;
+		$imageoutputfile,
+		$dataoutputfile;
 	var $htmlstylesheet;
 	var $defaultlink,
 		$defaultnode;
@@ -304,6 +305,7 @@ class WeatherMap extends WeatherMapBase
 			'imageoutputfile' => '',
 			'imageuri' => '',
 			'htmloutputfile' => '',
+			'dataoutputfile' => '',
 			'htmlstylesheet' => '',
 			'labelstyle' => 'percent', // redundant?
 			'htmlstyle' => 'static',
@@ -3585,7 +3587,6 @@ class WeatherMap extends WeatherMapBase
         $this->dsinfocache = null;
         $this->colourtable = null;
         $this->usage_stats = null;
-        $this->scales = null;
 
     }
 
@@ -3700,7 +3701,7 @@ class WeatherMap extends WeatherMapBase
                             $note = str_replace('"', "&quot;", $note);
                             $overlibhtml .= $note;
                         }
-                        $overlibhtml .= "',DELAY,250,${left}${above}CAPTION,'" . $caption
+                        $overlibhtml .= "',DELAY,250,{$left}{$above}CAPTION,'" . $caption
                             . "');\"  onmouseout=\"return nd();\"";
 
                         foreach ($parts as $part) {
