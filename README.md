@@ -13,6 +13,10 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-8
+
+- The map timestamp no longer uses `strftime()`, which is deprecated since PHP 8.1 and removed in PHP 9. A small helper translates the `%`-codes in the timestamp config strings to `date()`, so existing config keeps working.
+
 ### 0.98b-7
 
 - The renderer (`weathermap.php`) no longer needs PEAR. It required `Console/Getopt.php`, which is not installed on current PHP, so on a fresh system no map was drawn. It now parses the command line with PHP's own `getopt()`.
