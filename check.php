@@ -135,23 +135,6 @@
     
 	$results=array();
 	
-      if($environment == 'CLI')
-      {
-            // Console_Getopt is only needed by the CLI tool.
-            $included = @include_once 'Console/Getopt.php';
-            
-            if($included != 1)
-            {
-                  $noncritical++;
-                  print wordwrap("The Console_Getopt PEAR module is not available. The CLI weathermap tool will not run without it (that may not be a problem, if you only intend to use Cacti).\n\n");
-            }
-            else
-            {
-                  print wordwrap("The Console_Getopt PEAR module is available. That's good!\n\n");
-            }
-            
-      }
-        
    foreach ($functions as $function=>$details)
     {
 		$exists = ""; $notes="";
