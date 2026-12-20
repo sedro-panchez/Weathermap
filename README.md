@@ -13,6 +13,10 @@ Report problems in this repository's issues, not to LibreNMS.
 
 ## Changes from the official plugin
 
+### 0.98b-10
+
+- The `snmp` and `snmp2c` data sources, which were duplicated line for line, now share a single implementation (`WeatherMapDataSource_snmpbase`); each subclass only declares its TARGET prefix and net-snmp function. No behaviour change. (`snmp3` keeps its own implementation for v3 credentials.)
+
 ### 0.98b-9
 
 - Editor usability: Escape now also cancels while you are adding a link, the via-point prompt typo is fixed, the duplicated `images_help` element ids are made unique (which also makes the editor-settings help text appear), `node1` no longer leaks as a global, and `help_handler` no longer relies on an `"undefined"` string sentinel or a leftover debug `alert()`.
