@@ -130,6 +130,53 @@ function js_escape($str, $wrap=TRUE)
 	return ($str);
 }
 
+// strftime() was deprecated in PHP 8.1 and removed in PHP 9. This translates the
+// strftime %-codes that the TIMEx config strings use into date() codes, so those
+// config strings keep working. Names (month, day) follow date(), i.e. English,
+// which is what the plugin produced in practice (its locale was usually "C").
+function wm_strftime($format, $timestamp = null)
+{
+	if ($timestamp === null) {
+		$timestamp = time();
+	}
+
+	$map = array(
+		'a' => 'D', 'A' => 'l', 'd' => 'd', 'e' => 'j', 'u' => 'N', 'w' => 'w',
+		'b' => 'M', 'h' => 'M', 'B' => 'F', 'm' => 'm',
+		'y' => 'y', 'Y' => 'Y', 'C' => '', 'g' => 'y', 'G' => 'o', 'V' => 'W',
+		'H' => 'H', 'I' => 'h', 'M' => 'i', 'S' => 's', 'p' => 'A', 'P' => 'a',
+		'z' => 'O', 'Z' => 'T', 's' => 'U',
+		'D' => 'm/d/y', 'F' => 'Y-m-d', 'T' => 'H:i:s', 'R' => 'H:i', 'r' => 'h:i:s A',
+		'c' => 'D M j H:i:s Y', 'x' => 'm/d/y', 'X' => 'H:i:s',
+		'n' => "\n", 't' => "\t",
+	);
+
+	$out = '';
+	$len = strlen($format);
+	for ($i = 0; $i < $len; $i++) {
+		if ($format[$i] !== '%') {
+			$out .= $format[$i];
+			continue;
+		}
+		$i++;
+		if ($i >= $len) {
+			$out .= '%';
+			break;
+		}
+		$c = $format[$i];
+		if ($c === '%') {
+			$out .= '%';
+		} elseif ($c === 'j') {
+			$out .= sprintf('%03d', date('z', $timestamp) + 1); // day of year, 001-366
+		} elseif (array_key_exists($c, $map)) {
+			$out .= ($map[$c] === '') ? '' : date($map[$c], $timestamp);
+		} else {
+			$out .= '%' . $c; // unknown code: leave it as it was
+		}
+	}
+	return $out;
+}
+
 function mysprintf($format, $value, $kilo = 1000)
 {
 	$output = "";
